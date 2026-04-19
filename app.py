@@ -212,7 +212,6 @@ if uploaded_file is not None:
                 # Show the resulting masterpiece!
                 st.image(result_image, use_container_width=True)
                 st.caption(f"⚡ Generated in {end_time - start_time:.2f} seconds via CPU")
-                st.balloons()
                 
         except Exception as e:
             st.error(f"Error during generation: {e}")

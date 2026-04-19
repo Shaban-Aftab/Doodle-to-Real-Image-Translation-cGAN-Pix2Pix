@@ -133,9 +133,17 @@ def load_model():
         
     weights = torch.load(BytesIO(response.content), map_location="cpu", weights_only=True)
     
+    # Fix for Dual-GPU Training: 
+    # Because we trained with nn.DataParallel, PyTorch added "module." to all layer names.
+    # We must strip that prefix off before loading it into our standard model.
+    clean_weights = {}
+    for key, value in weights.items():
+        clean_key = key.replace("module.", "") if key.startswith("module.") else key
+        clean_weights[clean_key] = value
+    
     # Initialize the generator structure and load the numbers into it
     model = Generator()
-    model.load_state_dict(weights)
+    model.load_state_dict(clean_weights)
     model.eval() # Set to evaluation mode
     return model
 
